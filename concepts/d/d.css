@@ -1,0 +1,37 @@
+/* Concept D: current site + LED wall layer */
+:root{--blue:#2f55ff;--blue-lt:#7d93ff;--blue-dk:#1238ff;--blue-deep:#0a1fb8;--red:#ff2a2a;--bg:#000;--bg-2:#07080c;--surface:#0d0f15;--surface-2:#141722}
+
+.hero.led{position:relative;display:block;padding:0;min-height:100vh;background:#000}
+.hero.led #wall{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.hero.led::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 46%,rgba(0,0,0,.82) 72%,#000 100%)}
+.led-stage{position:relative;z-index:2;height:clamp(280px,42vh,440px);pointer-events:none}
+.led-hint{position:absolute;right:var(--pad);bottom:12px;margin:0;font-size:.72rem;color:var(--txt-3)}
+.hero.led .hero-in{position:relative;z-index:2;display:block;max-width:var(--max);margin-inline:auto}
+.hero.led .hero-copy{max-width:760px}
+.hero.led .d1 em{color:var(--blue-lt)}
+.hero.led .statbar{position:relative;z-index:2;margin-top:clamp(40px,6vw,72px);background:rgba(7,8,12,.9)}
+
+/* on-air dot on the main call to action */
+.btn-pri{background:var(--blue);color:#fff}
+.btn-pri:hover{background:var(--blue-dk);box-shadow:0 0 36px rgba(47,85,255,.5)}
+.hero .btn-pri::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:onair 1.6s ease-in-out infinite;flex:none}
+@keyframes onair{50%{opacity:.25}}
+
+/* statement band: solid electric blue with white type, like a lit LED panel */
+.band-blue{background:var(--blue-dk);background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.6px);background-size:12px 12px}
+.band-blue .d0{color:#fff}
+.band-eyebrow{color:rgba(255,255,255,.7)}
+.band-note{color:rgba(255,255,255,.82)}
+
+/* ticker separators become LED pixels */
+.ticker-track span::after{width:6px;height:6px;background:var(--red);box-shadow:0 0 8px var(--red)}
+
+.vcard:hover{border-color:rgba(47,85,255,.6)}
+.plate{background:linear-gradient(155deg,rgba(47,85,255,.18),transparent 72%)}
+
+.mock{position:fixed;left:16px;bottom:16px;z-index:60;background:#fff;color:#000;font-weight:700;font-size:13px;padding:8px 14px;border-radius:4px;text-decoration:none}
+.mock:focus-visible{outline:2px solid var(--blue-lt);outline-offset:2px}
+
+@media (max-width:700px){.led-stage{height:42vh;min-height:260px}.led-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.hero .btn-pri::before{animation:none}}
